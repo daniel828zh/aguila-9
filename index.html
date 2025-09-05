@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Venta de Pollo Frito — Sabores Únicos</title>
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1220;--accent:#ffb84d;--muted:#9aa4b2;--glass: rgba(255,255,255,0.06);
+      --radius:14px; --pad:18px;
+    }
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:linear-gradient(180deg,#0b1020 0%, #081223 100%);color:#fff;min-height:100vh}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:54px;height:54px;object-fit:cover;border-radius:10px}
+    h1{font-size:20px;margin:0}
+    nav{display:flex;gap:8px}
+    button.switch{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);padding:8px 12px;border-radius:10px;cursor:pointer}
+
+    main{padding:22px;display:grid;grid-template-columns:1fr;gap:18px}
+    /* Layouts container */
+    .templates{display:grid;grid-template-columns:repeat(1,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* --- Plantilla 1: Clásica y amigable --- */
+    .classic{display:grid;grid-template-columns: 320px 1fr;gap:18px;align-items:start}
+    .classic .hero{border-radius:12px;overflow:hidden}
+    .classic img{width:100%;height:100%;object-fit:cover;display:block}
+    .classic .info h2{margin:0 0 8px 0;color:var(--accent)}
+    .price{font-size:28px;font-weight:700;margin:8px 0}
+    .cta{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--accent);color:#001; font-weight:700;text-decoration:none}
+
+    /* --- Plantilla 2: Diferente estructura y colores (clásico invertido) --- */
+    .vibrant{display:flex;gap:16px;align-items:center}
+    .vibrant .thumb{flex:0 0 220px;border-radius:14px;overflow:hidden}
+    .vibrant .content{background:linear-gradient(90deg,#1b1b2f, #2a1020);padding:18px;border-radius:14px}
+    .vibrant h2{color:#ffd7a9;margin:0}
+    .tags{display:flex;gap:8px;margin-top:10px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:13px}
+
+    /* --- Plantilla 3: Exótica (nunca vista) --- */
+    .exotic{position:relative;overflow:hidden;border-radius:20px;padding:34px;min-height:340px;display:flex;align-items:center}
+    .exotic::before{content:'';position:absolute;inset:-20% -10% auto auto;width:60%;height:420px;background:radial-gradient(circle at 10% 20%, rgba(255,180,80,0.16), transparent 20%),linear-gradient(120deg,#8affc1 0%, #ffc28a 100%);transform:rotate(-12deg);filter:blur(28px);opacity:0.8}
+    .exotic .left{width:45%;z-index:2}
+    .exotic .right{width:55%;z-index:2;display:flex;flex-direction:column;gap:12px}
+    .exotic h2{font-size:28px;margin:0;color:#051016}
+    .exotic p{color:#052028}
+    .exotic .plate{align-self:flex-end;transform:translateY(10px)}
+    .exotic img{width:100%;height:auto;border-radius:14px;box-shadow:0 12px 40px rgba(3,6,10,0.6)}
+
+    /* flying chicken area */
+    .flying-zone{position:relative;min-height:220px;background:linear-gradient(180deg,#061018,#0b1b2b);border-radius:16px;padding:18px;overflow:hidden}
+    .flying-msg{position:absolute;left:20px;top:18px;z-index:4}
+    .flying-msg p{background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:10px;margin:8px 0}
+
+    /* flying image */
+    .chicken{position:absolute;width:120px;top:60%;left:-20%;z-index:5;transform-origin:center center}
+    @keyframes flyAcross{
+      0%{left:-20%;top:70%;transform:rotate(-10deg) scale(0.9)}
+      30%{left:25%;top:30%;transform:rotate(5deg) scale(1.02)}
+      60%{left:60%;top:15%;transform:rotate(-6deg) scale(1.06)}
+      100%{left:120%;top:45%;transform:rotate(12deg) scale(0.95)}
+    }
+    .chicken.fly{animation:flyAcross 10s linear infinite}
+
+    /* message bubbles that appear when chicken passes */
+    .bubble{position:absolute;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));backdrop-filter: blur(4px);z-index:6}
+    .bubble.one{left:12%;top:22%}
+    .bubble.two{left:46%;top:38%}
+    .bubble.three{left:78%;top:20%}
+
+    footer{padding:18px 22px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .classic{grid-template-columns:1fr;}
+      .vibrant{flex-direction:column}
+      .exotic{flex-direction:column}
+      .exotic::before{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.NW-63QON_A5-z2L45waQ9wHaE5?r=0&cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo pollo">
+      <div>
+        <h1>Sabores del Pollo</h1>
+        <div style="font-size:12px;color:var(--muted)">Tres diseños listos — copia el que quieras</div>
+      </div>
+    </div>
+    <nav>
+      <button class="switch" onclick="showOnly('classic')">Clásico</button>
+      <button class="switch" onclick="showOnly('vibrant')">Vibrante</button>
+      <button class="switch" onclick="showOnly('exotic')">Exótico</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="templates">
+
+      <!-- Plantilla 1: Clásica -->
+      <section id="classic" class="card classic">
+        <div class="hero">
+          <img src="https://cdn.shopify.com/s/files/1/0080/0410/8403/articles/National_Fried_Chicken_Day_2022_4500x.jpg?v=1656663142" alt="Pollo frito hero">
+        </div>
+        <div class="info">
+          <h2>Combo Tradicional</h2>
+          <p class="price">$18.000 COP</p>
+          <p>Porción generosa, crocante por fuera y jugoso por dentro. Incluye papas rústicas y salsa secreta.</p>
+          <p style="margin-top:12px;"><a class="cta" href="#order">Pedir ahora</a></p>
+          <ul style="margin-top:14px;color:var(--muted)">
+            <li>Listo en 15 minutos</li>
+            <li>Empaque biodegradable</li>
+            <li>Promo: 2x1 los marte</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Plantilla 2: Vibrante/diferente colores -->
+      <section id="vibrant" class="card vibrant" style="display:none">
+        <div class="thumb"><img src="https://seasiderecipes.com/wp-content/uploads/2020/09/Filipino-Crispy-Fried-Chicken-extra-crispy-360x361.jpg" alt="Pollo crujiente"></div>
+        <div class="content">
+          <h2>Crunch Festival — Especialidades del día</h2>
+          <p style="margin:8px 0;color:var(--muted)">Salsas artesanales, rebozado de autor y acompañamientos premium.</p>
+          <div class="tags">
+            <span class="tag">Sin conservantes</span>
+            <span class="tag">Pan casero</span>
+            <span class="tag">Salsa picante</span>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-weight:700">Precio desde <span style="color:#ffd7a9">$20.000</span></div>
+            <a class="cta" href="#order" style="margin-top:10px;display:inline-block">Ordenar Combo</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plantilla 3: Exótica e innovadora (nunca vista) -->
+      <section id="exotic" class="card exotic" style="display:none">
+        <div class="left">
+          <h2>El Ritual del Pollo — Menú Exótico</h2>
+          <p>Texturas imposibles, adobos ancestrales y presentación en plato flotante. Idea pensada para redes y para quienes buscan algo distinto.</p>
+          <ul style="color:#052028;background:rgba(255,255,255,0.1);padding:12px;border-radius:10px;margin-top:12px">
+            <li>Rebozado con especias de la casa</li>
+            <li>Marinado nocturno</li>
+            <li>Guarnición: chips de plantain</li>
+          </ul>
+        </div>
+        <div class="right">
+          <div class="plate"><img src="https://cdn.shopify.com/s/files/1/0080/0410/8403/articles/National_Fried_Chicken_Day_2022_4500x.jpg?v=1656663142" alt="plato exótico"></div>
+          <div style="font-size:13px;color:#052028">¿Quieres que diseñe una foto para Instagram con este estilo? Puedo armar el copy y el mockup.</div>
+        </div>
+      </section>
+
+      <!-- Zona final con pollo volador y mensajes buenos -->
+      <section class="card flying-zone" style="margin-top:6px">
+        <div class="flying-msg">
+          <p style="font-weight:700">Palabras del Pollo:</p>
+          <p>"Somos sabor y tradición — comparte lo bueno."</p>
+          <p>"Hecho con cariño y respeto por el ingrediente."</p>
+        </div>
+
+        <img class="chicken" id="chickenImg" src="https://tse1.mm.bing.net/th/id/OIP.NW-63QON_A5-z2L45waQ9wHaE5?r=0&cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="pollo volando">
+
+        <div class="bubble one">Pollo feliz</div>
+        <div class="bubble two">Crocante y jugoso</div>
+        <div class="bubble three">Hecho con amor</div>
+
+        <div style="position:absolute;right:18px;bottom:18px;color:var(--muted);font-size:13px">¿Te gustaría que el pollo diga otros mensajes? Edítalos abajo.</div>
+      </section>
+
+    </div>
+
+    <div style="margin-top:12px;font-size:13px;color:var(--muted)">Tip: usa los botones superiores para alternar entre diseños. Copia el HTML y pégalo en <code>index.html</code>.</div>
+  </main>
+
+  <footer>
+    Plantillas generadas — imágenes externas usadas (asegúrate de tener permisos si las empleas comercialmente).
+  </footer>
+
+  <script>
+    function showOnly(id){
+      ['classic','vibrant','exotic'].forEach(x=>{
+        const el=document.getElementById(x);
+        if(!el) return;
+        el.style.display = (x===id)?'grid':'none';
+      });
+    }
+
+    // inicia animación del pollo cuando cargue
+    window.addEventListener('load', ()=>{
+      const chicken = document.getElementById('chickenImg');
+      // agrega clase que anima
+      setTimeout(()=> chicken.classList.add('fly'), 500);
+
+      // opcional: cambiar mensajes cada vez que pase
+      const bubbles = document.querySelectorAll('.bubble');
+      let idx=0;
+      setInterval(()=>{
+        bubbles.forEach((b,i)=> b.style.opacity = (i===idx?1:0.28));
+        idx = (idx+1) % bubbles.length;
+      }, 3500);
+    });
+  </script>
+</body>
+</html>
